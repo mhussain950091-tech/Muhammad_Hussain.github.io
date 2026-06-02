@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Hussain — Software Engineer & SQL Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#7C3AED;--p2:#A78BFA;--bg:#0F0D1A;--bg2:#1A1730;--t:#F8F7FF;--t2:#B8B5CC;--t3:#6B688A;--gr:#10B981;--b:#3B82F6;--card:#1E1B33}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.4);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,13,26,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(124,58,237,0.18);display:flex;justify-content:space-between;align-items:center;padding:0 3rem;height:62px}
+.logo{font-family:'JetBrains Mono',monospace;font-size:0.95rem;color:var(--p2)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--t2);text-decoration:none;font-size:0.83rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--p2)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.11;animation:float 8s ease-in-out infinite}
+.orb1{width:480px;height:480px;background:#7C3AED;top:-120px;left:-80px}
+.orb2{width:380px;height:380px;background:#3B82F6;bottom:-80px;right:-40px;animation-delay:4s}
+.orb3{width:220px;height:220px;background:#10B981;top:55%;left:55%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-28px)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.025) 1px,transparent 1px);background-size:56px 56px}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.25);color:var(--p2);padding:7px 18px;border-radius:100px;font-size:0.8rem;font-weight:500;margin-bottom:1.75rem}
+.dot{width:7px;height:7px;background:var(--gr);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;box-shadow:0 0 5px var(--gr)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.65)}}
+
+h1.hero-name{font-size:clamp(2.6rem,6.5vw,4.8rem);font-weight:700;line-height:1.0;letter-spacing:-0.02em;margin-bottom:0.9rem;background:linear-gradient(135deg,#fff 0%,#A78BFA 50%,#60A5FA 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{font-family:'JetBrains Mono',monospace;font-size:0.95rem;color:var(--p2);margin-bottom:1.2rem;letter-spacing:0.04em}
+.hero-sub{font-size:1rem;color:var(--t2);max-width:560px;line-height:1.75;margin-bottom:2.5rem}
+
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn{padding:11px 26px;border-radius:10px;font-size:0.88rem;font-weight:600;cursor:pointer;border:none;transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif}
+.btn-primary{background:var(--p);color:#fff;box-shadow:0 4px 22px rgba(124,58,237,0.32)}
+.btn-primary:hover{background:#6D28D9;transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,58,237,0.42)}
+.btn-outline{background:transparent;color:var(--t);border:1px solid rgba(255,255,255,0.14)}
+.btn-outline:hover{background:rgba(255,255,255,0.04);transform:translateY(-3px);border-color:rgba(124,58,237,0.4)}
+
+.stats-row{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap}
+.stat-num{font-size:2rem;font-weight:700;color:var(--p2);font-family:'JetBrains Mono',monospace;line-height:1}
+.stat-label{font-size:0.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.12em;margin-top:4px}
+
+section{padding:95px 2rem}
+.container{max-width:1080px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--p2);margin-bottom:0.6rem}
+.section-title{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700;margin-bottom:0.65rem;letter-spacing:-0.02em}
+.section-sub{color:var(--t2);max-width:500px;line-height:1.7;margin-bottom:3rem;font-size:0.92rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,0.28),transparent)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.skill-card{background:var(--card);border:1px solid rgba(255,255,255,0.055);border-radius:14px;padding:1.6rem;transition:all 0.32s;position:relative;overflow:hidden}
+.skill-card:hover{border-color:rgba(124,58,237,0.28);transform:translateY(-5px);box-shadow:0 18px 36px rgba(124,58,237,0.09)}
+.skill-icon{font-size:1.9rem;margin-bottom:1.1rem;display:block}
+.skill-card h3{font-size:1rem;font-weight:600;margin-bottom:0.5rem}
+.skill-card p{font-size:0.83rem;color:var(--t2);line-height:1.6;margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:0.7rem;font-weight:500;padding:3px 10px;border-radius:100px}
+.tp{background:rgba(124,58,237,0.12);color:var(--p2);border:1px solid rgba(124,58,237,0.2)}
+.tg{background:rgba(16,185,129,0.1);color:#34D399;border:1px solid rgba(16,185,129,0.18)}
+.tb{background:rgba(59,130,246,0.1);color:#60A5FA;border:1px solid rgba(59,130,246,0.18)}
+.ta{background:rgba(245,158,11,0.1);color:#FCD34D;border:1px solid rgba(245,158,11,0.18)}
+.progress-bar{height:3px;background:rgba(255,255,255,0.055);border-radius:100px;overflow:hidden;margin-top:1.1rem}
+.progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--p),var(--b));transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(0.16,1,0.3,1)}
+
+.certs{display:flex;flex-wrap:wrap;gap:9px;margin-top:2.2rem}
+.cert{display:flex;align-items:center;gap:7px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.18);color:#34D399;padding:8px 16px;border-radius:9px;font-size:0.8rem;font-weight:500}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.4rem}
+.proj-card{background:var(--card);border:1px solid rgba(255,255,255,0.055);border-radius:14px;padding:1.8rem;transition:all 0.32s}
+.proj-card.featured{border-color:rgba(124,58,237,0.22);background:linear-gradient(135deg,rgba(124,58,237,0.05),var(--card))}
+.proj-card:hover{transform:translateY(-6px);border-color:rgba(124,58,237,0.32);box-shadow:0 22px 44px rgba(124,58,237,0.1)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem}
+.proj-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.proj-badge{font-size:0.68rem;font-weight:600;padding:3px 10px;border-radius:100px}
+.proj-card h3{font-size:1rem;font-weight:600;margin-bottom:0.5rem;line-height:1.3}
+.proj-card p{font-size:0.83rem;color:var(--t2);line-height:1.65;margin-bottom:1.1rem}
+.proj-arrow{display:inline-flex;align-items:center;gap:5px;color:var(--p2);font-size:0.8rem;font-weight:500;text-decoration:none;transition:gap 0.2s}
+.proj-arrow:hover{gap:9px}
+
+/* TIMELINE */
+.timeline{padding-left:56px;position:relative}
+.timeline::before{content:'';position:absolute;left:17px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--p),rgba(124,58,237,0.08))}
+.tl-item{position:relative;margin-bottom:2.2rem}
+.tl-dot{position:absolute;left:-49px;top:2px;width:38px;height:38px;border-radius:50%;background:rgba(124,58,237,0.14);border:2px solid rgba(124,58,237,0.45);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.tl-box{background:var(--card);border:1px solid rgba(255,255,255,0.055);border-radius:13px;padding:1.6rem;transition:border-color 0.3s}
+.tl-box:hover{border-color:rgba(124,58,237,0.22)}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem}
+.tl-role{font-weight:600;font-size:0.93rem}
+.tl-date{font-size:0.72rem;color:var(--p2);background:rgba(124,58,237,0.1);padding:3px 11px;border-radius:100px;font-family:'JetBrains Mono',monospace}
+.tl-company{font-size:0.82rem;color:var(--t3);margin-bottom:0.85rem;font-weight:500}
+.tl-list{list-style:none;padding:0}
+.tl-list li{font-size:0.83rem;color:var(--t2);line-height:1.65;padding-left:1.3rem;position:relative;margin-bottom:4px}
+.tl-list li::before{content:'▸';position:absolute;left:0;color:var(--p2);font-size:0.68rem;top:3px}
+
+/* CONTACT */
+.contact-wrap{text-align:center}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin:2.2rem 0}
+.contact-card{background:var(--card);border:1px solid rgba(255,255,255,0.055);border-radius:13px;padding:1.6rem;transition:all 0.3s;text-align:left;text-decoration:none;color:inherit;display:block}
+.contact-card:hover{border-color:rgba(124,58,237,0.28);transform:translateY(-3px)}
+.c-icon{font-size:1.5rem;margin-bottom:0.85rem;display:block}
+.contact-card h4{font-size:0.87rem;font-weight:600;margin-bottom:0.25rem}
+.contact-card p{font-size:0.78rem;color:var(--t2);word-break:break-all}
+
+footer{text-align:center;padding:2.2rem 2rem;border-top:1px solid rgba(255,255,255,0.05);color:var(--t3);font-size:0.8rem}
+
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){nav{padding:0 1.2rem}.nav-links{gap:1rem}.nav-links a{font-size:0.76rem}section{padding:65px 1.2rem}h1.hero-name{font-size:2.3rem}.stats-row{gap:1.4rem}.timeline{padding-left:40px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MH<span style="color:var(--t3)">.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-bg"></div>
+  </div>
+  <div class="badge"><span class="dot"></span>Open to opportunities &amp; freelance</div>
+  <h1 class="hero-name">Muhammad Hussain</h1>
+  <p class="hero-role">SQL Database Developer &amp; Software Engineer</p>
+  <p class="hero-sub">BS Software Engineering student at COMSATS University Islamabad. Building real-world database systems, AI-powered dashboards, and Java applications. Enthusiast of data engineering.</p>
+  <div class="cta-row">
+    <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch →</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num counter" data-target="80">0</div><div class="stat-label">Grade %+</div></div>
+    <div class="stat"><div class="stat-num counter" data-target="3">0</div><div class="stat-label">Certifications</div></div>
+    <div class="stat"><div class="stat-num counter" data-target="4">0</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat"><div class="stat-num counter" data-target="4">0</div><div class="stat-label">Semester</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label fade-in">What I Work With</p>
+    <h2 class="section-title fade-in">Skills &amp; Technologies</h2>
+    <p class="section-sub fade-in">Technologies I actively use and have hands-on project experience with.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🗄️</span>
+        <h3>Database Development</h3>
+        <p>Core strength. Designing schemas, writing complex queries, stored procedures, triggers, and optimizing performance for real applications.</p>
+        <div class="tags">
+          <span class="tag tp">MySQL</span>
+          <span class="tag tp">SQL Server</span>
+          <span class="tag tp">PL/SQL</span>
+          <span class="tag tp">Oracle SQL</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.92"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">☕</span>
+        <h3>Java Development</h3>
+        <p>OOP-based desktop application development. Built multiple management systems using Java + JDBC. Completed internship with hands-on Java experience.</p>
+        <div class="tags">
+          <span class="tag tb">Java</span>
+          <span class="tag tb">OOP</span>
+          <span class="tag tb">JDBC</span>
+          <span class="tag tb">Data Structures</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.82"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🐍</span>
+        <h3>Python &amp; Streamlit</h3>
+        <p>Building interactive data dashboards and AI-powered tools. Used in NovaSight — a full analytics platform with Plotly charts and MySQL integration.</p>
+        <div class="tags">
+          <span class="tag tg">Python</span>
+          <span class="tag tg">Streamlit</span>
+          <span class="tag tg">Plotly</span>
+          <span class="tag tg">Pandas</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.78"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🤖</span>
+        <h3>AI &amp; Prompt Engineering</h3>
+        <p>Certified in Prompt Engineering. Integrated AI features into NovaSight for automated insights. Actively learning AI system design and model integration.</p>
+        <div class="tags">
+          <span class="tag tp">Prompt Engineering</span>
+          <span class="tag tp">AI Integration</span>
+          <span class="tag tp">API Usage</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.70"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">⚙️</span>
+        <h3>Programming Fundamentals</h3>
+        <p>Strong foundation in C++ through coursework — data structures, algorithms, AVL Trees, BFS/DFS, stacks, and queues implemented from scratch.</p>
+        <div class="tags">
+          <span class="tag tb">C++</span>
+          <span class="tag tb">Algorithms</span>
+          <span class="tag tb">DSA</span>
+          <span class="tag tb">Git</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.75"></div></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🌱</span>
+        <h3>Learning — Data Engineering</h3>
+        <p>Actively exploring data engineering concepts — ETL pipelines, data warehousing, and big data tools. This is a growing passion, not yet a core skill.</p>
+        <div class="tags">
+          <span class="tag ta">ETL (learning)</span>
+          <span class="tag ta">Pipelines (learning)</span>
+          <span class="tag ta">Warehousing (learning)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-w="0.35"></div></div>
+      </div>
+
+    </div>
+    <div class="certs fade-in">
+      <div class="cert">✅ Introduction to SQL — Simplilearn</div>
+      <div class="cert">✅ Database Development — Simplilearn</div>
+      <div class="cert">✅ Prompt Engineering — Simplilearn</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label fade-in">Portfolio</p>
+    <h2 class="section-title fade-in">Projects</h2>
+    <p class="section-sub fade-in">Four real-world systems built hands-on — from AI dashboards to Java management applications.</p>
+    <div class="projects-grid">
+
+      <div class="proj-card featured fade-in">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(124,58,237,0.15)">🔭</div>
+          <span class="proj-badge" style="background:rgba(124,58,237,0.14);color:var(--p2);border:1px solid rgba(124,58,237,0.28)">⭐ Featured</span>
+        </div>
+        <h3>NovaSight — AI Analytics Platform</h3>
+        <p>Enterprise-grade data dashboard generator built with Python and Streamlit. Upload any dataset and get dynamic Plotly charts, AI-powered insights, KPI cards, and full BI-style analytics. Semester project and portfolio centerpiece.</p>
+        <div class="tags" style="margin-bottom:1.1rem">
+          <span class="tag tg">Python</span>
+          <span class="tag tg">Streamlit</span>
+          <span class="tag tg">Plotly</span>
+          <span class="tag tp">MySQL</span>
+          <span class="tag tp">AI Insights</span>
+        </div>
+        <a class="proj-arrow" href="https://github.com/mhussain950091-tech" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(59,130,246,0.14)">🛒</div>
+          <span class="proj-badge" style="background:rgba(59,130,246,0.1);color:#60A5FA;border:1px solid rgba(59,130,246,0.2)">Java + MySQL</span>
+        </div>
+        <h3>Point of Sale System</h3>
+        <p>Retail POS system handling product inventory, sales transactions, receipt generation, and daily reports. Built with Java OOP and optimized MySQL queries for fast lookups.</p>
+        <div class="tags" style="margin-bottom:1.1rem">
+          <span class="tag tb">Java</span>
+          <span class="tag tp">MySQL</span>
+          <span class="tag tb">JDBC</span>
+          <span class="tag tb">OOP</span>
+        </div>
+        <a class="proj-arrow" href="https://github.com/mhussain950091-tech" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(16,185,129,0.13)">🏨</div>
+          <span class="proj-badge" style="background:rgba(16,185,129,0.09);color:#34D399;border:1px solid rgba(16,185,129,0.18)">Java + MySQL</span>
+        </div>
+        <h3>Hotel Management System</h3>
+        <p>Full-featured hotel management application with room booking, billing, guest records management, and real-time availability tracking using Java and MySQL backend.</p>
+        <div class="tags" style="margin-bottom:1.1rem">
+          <span class="tag tb">Java</span>
+          <span class="tag tp">MySQL</span>
+          <span class="tag tb">JDBC</span>
+          <span class="tag tb">OOP</span>
+        </div>
+        <a class="proj-arrow" href="https://github.com/mhussain950091-tech" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(245,158,11,0.13)">📊</div>
+          <span class="proj-badge" style="background:rgba(245,158,11,0.09);color:#FCD34D;border:1px solid rgba(245,158,11,0.18)">Java + MySQL</span>
+        </div>
+        <h3>Student Grade Tracker</h3>
+        <p>Academic performance tracker with GPA calculation, grade management, and MySQL data persistence. Tracks student records and generates performance summaries.</p>
+        <div class="tags" style="margin-bottom:1.1rem">
+          <span class="tag tb">Java</span>
+          <span class="tag tp">MySQL</span>
+          <span class="tag tb">JDBC</span>
+          <span class="tag ta">GPA Calc</span>
+        </div>
+        <a class="proj-arrow" href="https://github.com/mhussain950091-tech" target="_blank">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container" style="max-width:880px">
+    <p class="section-label fade-in">Journey</p>
+    <h2 class="section-title fade-in">Experience &amp; Education</h2>
+    <p class="section-sub fade-in">Research, internship, leadership, and academic milestones that shaped my skills.</p>
+    <div class="timeline">
+
+      <div class="tl-item fade-in">
+        <div class="tl-dot">🔬</div>
+        <div class="tl-box">
+          <div class="tl-head">
+            <span class="tl-role">Student Member — 451 Research Alliance</span>
+            <span class="tl-date">Present</span>
+          </div>
+          <div class="tl-company">S&amp;P Global · 451 Research</div>
+          <ul class="tl-list">
+            <li>Active student member of the 451 Research Alliance powered by S&P Global</li>
+            <li>Access to enterprise technology research, analyst reports, and market intelligence</li>
+            <li>Exposure to industry trends in cloud, data, AI, and enterprise software sectors</li>
+          </ul>
+          <div class="tags" style="margin-top:0.9rem">
+            <span class="tag tp">Research</span>
+            <span class="tag tp">S&amp;P Global</span>
+            <span class="tag tp">Technology Intelligence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade-in">
+        <div class="tl-dot">💼</div>
+        <div class="tl-box">
+          <div class="tl-head">
+            <span class="tl-role">Freelance SQL Database Developer</span>
+            <span class="tl-date">Present</span>
+          </div>
+          <div class="tl-company">Self-Employed · Remote</div>
+          <ul class="tl-list">
+            <li>Designing and optimizing MySQL and SQL Server databases for client projects</li>
+            <li>Building stored procedures, triggers, and views for complex business logic</li>
+            <li>Delivering database solutions for inventory, billing, and reporting use cases</li>
+          </ul>
+          <div class="tags" style="margin-top:0.9rem">
+            <span class="tag tp">MySQL</span>
+            <span class="tag tp">SQL Server</span>
+            <span class="tag tp">Freelance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade-in">
+        <div class="tl-dot">🎓</div>
+        <div class="tl-box">
+          <div class="tl-head">
+            <span class="tl-role">Java Programming Intern</span>
+            <span class="tl-date">2024</span>
+          </div>
+          <div class="tl-company">CodeAlpha · Internship</div>
+          <ul class="tl-list">
+            <li>Developed Java-based applications using OOP principles and JDBC connectivity</li>
+            <li>Collaborated on real software projects in a professional team environment</li>
+            <li>Strengthened data structures and algorithmic problem-solving in Java</li>
+          </ul>
+          <div class="tags" style="margin-top:0.9rem">
+            <span class="tag tb">Java</span>
+            <span class="tag tb">OOP</span>
+            <span class="tag tb">JDBC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade-in">
+        <div class="tl-dot">🏛️</div>
+        <div class="tl-box">
+          <div class="tl-head">
+            <span class="tl-role">Society Leadership &amp; Community Involvement</span>
+            <span class="tl-date">Present</span>
+          </div>
+          <div class="tl-company">COMSATS University Islamabad — Wah Campus</div>
+          <ul class="tl-list">
+            <li>Active leadership role in university society — coordinating events and student initiatives</li>
+            <li>Developing communication, teamwork, and organizational skills through community engagement</li>
+            <li>Contributing to the university's technical and academic community</li>
+          </ul>
+          <div class="tags" style="margin-top:0.9rem">
+            <span class="tag tg">Leadership</span>
+            <span class="tag tg">Teamwork</span>
+            <span class="tag tg">Community</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade-in">
+        <div class="tl-dot">🏫</div>
+        <div class="tl-box">
+          <div class="tl-head">
+            <span class="tl-role">BS Software Engineering</span>
+            <span class="tl-date">2023 – 2028 Expected</span>
+          </div>
+          <div class="tl-company">COMSATS University Islamabad — Wah Campus</div>
+          <ul class="tl-list">
+            <li>Currently in 4th Semester with 80%+ academic standing</li>
+            <li>Core subjects: Data Structures, OOP, Database Systems, AI, Information Security</li>
+            <li>Building portfolio-level projects alongside academics</li>
+          </ul>
+          <div class="tags" style="margin-top:0.9rem">
+            <span class="tag tg">80%+ Grades</span>
+            <span class="tag tg">4th Semester</span>
+            <span class="tag tg">COMSATS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <p class="section-label fade-in">Let's Connect</p>
+      <h2 class="section-title fade-in">Get In Touch</h2>
+      <p class="section-sub fade-in" style="margin:0.5rem auto 0;text-align:center">Open to SQL Developer roles, database internships, and freelance projects. Based in Wah Cantt, Pakistan — available remotely.</p>
+      <div class="contact-grid fade-in">
+        <a class="contact-card" href="mailto:mhussain950091@gmail.com">
+          <span class="c-icon">📧</span>
+          <h4>Email</h4>
+          <p>mhussain950091@gmail.com</p>
+        </a>
+        <a class="contact-card" href="https://github.com/mhussain950091-tech" target="_blank">
+          <span class="c-icon">💻</span>
+          <h4>GitHub</h4>
+          <p>mhussain950091-tech</p>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/muhammad-hussain-478731340/" target="_blank">
+          <span class="c-icon">🔗</span>
+          <h4>LinkedIn</h4>
+          <p>muhammad-hussain-478731340</p>
+        </a>
+        <div class="contact-card">
+          <span class="c-icon">📍</span>
+          <h4>Location</h4>
+          <p>Wah Cantt, Punjab, Pakistan</p>
+        </div>
+      </div>
+      <a href="mailto:mhussain950091@gmail.com" class="btn btn-primary" style="font-size:0.95rem;padding:13px 36px">📨 Send Me an Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Muhammad Hussain &nbsp;·&nbsp; BS Software Engineering &nbsp;·&nbsp; COMSATS University &nbsp;·&nbsp; Wah Cantt</p>
+  <p style="margin-top:7px;opacity:0.45">Built with passion for databases, AI &amp; clean code.</p>
+</footer>
+
+<script>
+// Counters
+function runCounters(){
+  document.querySelectorAll('.counter').forEach(el=>{
+    const t=+el.dataset.target;let c=0;
+    const step=Math.ceil(t/45);
+    const i=setInterval(()=>{c=Math.min(c+step,t);el.textContent=c+(t>=80?'%+':'+');if(c>=t)clearInterval(i);},38);
+  });
+}
+const heroObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){runCounters();heroObs.disconnect();}},{threshold:0.4});
+heroObs.observe(document.querySelector('.hero'));
+
+// Progress bars
+const pObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const f=e.target.querySelector('.progress-fill');
+      if(f)f.style.transform=`scaleX(${f.dataset.w||0.8})`;
+      pObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.25});
+document.querySelectorAll('.skill-card').forEach(c=>pObs.observe(c));
+
+// Fade in
+const fObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);fObs.unobserve(e.target);}
+  });
+},{threshold:0.07});
+document.querySelectorAll('.fade-in').forEach(el=>fObs.observe(el));
+
+// Nav active
+window.addEventListener('scroll',()=>{
+  const ids=['about','skills','projects','experience','contact'];
+  let cur='';
+  ids.forEach(id=>{const s=document.getElementById(id);if(s&&scrollY>=s.offsetTop-130)cur=id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+</script>
+</body>
+</html>
